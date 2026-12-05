@@ -2,7 +2,7 @@ terraform {
   required_providers {
     unifi = {
       source  = "ubiquiti-community/unifi"
-      version = "0.65.0"
+      version = "0.70.1"
     }
   }
 }
@@ -19,6 +19,7 @@ locals {
   lans    = local.yaml.lans
   wifi    = local.yaml.wifi
   ports   = local.yaml.ports
+  routes  = local.yaml.routes
   v4_dns  = ["8.8.8.8", "8.8.4.4"]
   v6_dns  = ["2001:4860:4860::8888", "2001:4860:4860::8844"]
 }
@@ -37,11 +38,21 @@ resource "unifi_wan" "wans" {
   name         = each.key
   networkgroup = each.value.group
   type         = "dhcp"
-  type_v6      = "disabled"
   dns = {
     preference = "manual"
     primary    = local.v4_dns[0]
     secondary  = local.v4_dns[1]
+  }
+
+  upnp = {
+    enabled         = contains(keys(each.value), "upnp") ? each.value.upnp : false
+    nat_pmp_enabled = contains(keys(each.value), "upnp") ? each.value.upnp : false
+    secure_mode     = contains(keys(each.value), "upnp") ? each.value.upnp : false
+  }
+
+  provider_capabilities = {
+    download_kilobits_per_second = each.value.download_kilobits_per_second
+    upload_kilobits_per_second   = each.value.upload_kilobits_per_second
   }
 }
 
@@ -136,6 +147,16 @@ resource "unifi_port_profile" "ports" {
   tagged_vlan_mgmt         = "custom"
   native_networkconf_id    = unifi_network.lans[each.value.native].id
   excluded_networkconf_ids = [for x in unifi_network.lans : x.id if !contains(each.value.allowed, x.name) && x.name != each.value.native]
+}
+
+resource "unifi_static_route" "routes" {
+  for_each = local.routes
+
+  type     = "nexthop-route"
+  network  = each.value.network
+  name     = each.key
+  distance = 1
+  next_hop = each.value.next_hop
 }
 
 resource "unifi_device" "devices" {

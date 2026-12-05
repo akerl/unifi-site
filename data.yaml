@@ -2,8 +2,13 @@
 wans:
   Shentel:
     group: WAN
+    upnp: true
+    download_kilobits_per_second: 950000
+    upload_kilobits_per_second: 50000
   TMobile:
     group: WAN2
+    download_kilobits_per_second: 150000
+    upload_kilobits_per_second: 20000
 lans:
   Infra:
     subnet: 10.0.0.1/24
@@ -84,6 +89,10 @@ ports:
     native: Servers
     allowed:
       - IoT
+routes:
+  host-kvm.wg0.a-rwx.org:
+    network: 10.255.255.200/32
+    next_hop: 10.0.1.101
 clients:
   10.0.0.1:
     hostname: gateway
@@ -142,13 +151,13 @@ clients:
   10.0.0.44:
     hostname: wap-master
     network: Infra
-    mac: e0:63:da:3c:37:96
+    mac: cc:35:d9:d6:f2:e4
     upstream: core
     port: 47
   10.0.0.45:
     hostname: wap-guest
     network: Infra
-    mac: 68:d7:9a:73:ac:ab
+    mac: cc:35:d9:d8:1a:b8
     upstream: core
     port: 48
   10.0.0.50:
@@ -409,13 +418,9 @@ clients:
     network: IoT
     mac: 84:d8:1b:8a:9d:73
   172.16.0.33:
-    hostname: power-chargers
+    hostname: power-radon
     network: IoT
     mac: b0:a7:b9:fa:7e:2a
-  172.16.0.34:
-    hostname: power-desktop
-    network: IoT
-    mac: b0:a7:b9:fa:75:b0
   172.16.0.40:
     hostname: rh-living
     network: IoT
