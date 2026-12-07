@@ -559,6 +559,10 @@ clients:
     hostname: netatmo
     network: IoT
     mac: 70:ee:50:84:ac:28
+  172.16.1.53:
+    hostname: skylight-kitchen
+    network: IoT
+    mac: 78:78:35:a2:f3:f8
   172.16.1.60:
     hostname: flic-office
     network: IoT
