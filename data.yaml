@@ -355,6 +355,10 @@ clients:
     hostname: nanoleaf
     network: IoT
     mac: 80:8a:f7:11:5a:9d
+  172.16.0.14:
+    hostname: usb-kvm
+    network: IoT
+    mac: e4:5f:01:80:7d:71
   172.16.0.15:
     hostname: govee-theatre
     network: IoT
@@ -737,10 +741,6 @@ clients:
     mac: 38:22:e2:90:2e:64
     upstream: core
     port: 9
-  192.168.1.3:
-    hostname: usb-kvm
-    network: Standard
-    mac: b8:27:eb:a1:38:10
   192.168.1.10:
     hostname: lift
     network: Standard
