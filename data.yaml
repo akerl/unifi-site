@@ -225,10 +225,6 @@ clients:
     hostname: grafana
     network: Servers
     mac: 52:54:49:a1:11:93
-  10.0.1.116:
-    hostname: budget
-    network: Servers
-    mac: 52:54:95:54:ee:af
   10.0.1.117:
     hostname: fleet
     network: Servers
@@ -309,12 +305,6 @@ clients:
     mac: 18:9b:a5:d4:01:2d
     upstream: switch-theatre
     port: 11
-  172.16.0.4:
-    hostname: tivo-family
-    network: IoT
-    mac: 78:6a:1f:6f:a0:7f
-    upstream: switch-family
-    port: 2
   172.16.0.6:
     hostname: receiver-theatre
     network: IoT
@@ -339,10 +329,6 @@ clients:
     mac: d8:a3:5c:c9:70:de
     upstream: switch-theatre
     port: 12
-  172.16.0.10:
-    hostname: snoo
-    network: IoT
-    mac: dc:4a:9e:d1:8b:90
   172.16.0.11:
     hostname: simplisafe
     network: IoT
@@ -367,12 +353,6 @@ clients:
     hostname: akerl-paper
     network: IoT
     mac: 18:0b:1b:df:82:8c
-  172.16.0.17:
-    hostname: tivo-theatre
-    network: IoT
-    mac: 78:6a:1f:5d:8e:fb
-    upstream: switch-theatre
-    port: 14
   172.16.0.19:
     hostname: tv-bedroom
     network: IoT
@@ -429,10 +409,6 @@ clients:
     hostname: rh-living
     network: IoT
     mac: 94:b5:55:ef:bf:f0
-  172.16.0.41:
-    hostname: rh-nursery
-    network: IoT
-    mac: c4:de:e2:01:6f:6c
   172.16.0.42:
     hostname: rh-office
     network: IoT
@@ -442,7 +418,7 @@ clients:
     network: IoT
     mac: 40:22:d8:4b:a2:f8
   172.16.0.44:
-    hostname: rh-basement
+    hostname: rh-sophie
     network: IoT
     mac: 3c:e9:0e:1e:99:8c
   172.16.0.45:
@@ -525,10 +501,6 @@ clients:
     hostname: nesthello
     network: IoT
     mac: f0:ef:86:f0:1a:6a
-  172.16.1.30:
-    hostname: nestcam-nursery
-    network: IoT
-    mac: 64:16:66:df:03:80
   172.16.1.40:
     hostname: echo-basement
     network: IoT
@@ -559,10 +531,6 @@ clients:
     hostname: airthings-office
     network: IoT
     mac: 6c:79:b8:ef:b5:4e
-  172.16.1.52:
-    hostname: netatmo
-    network: IoT
-    mac: 70:ee:50:84:ac:28
   172.16.1.53:
     hostname: skylight-kitchen
     network: IoT
@@ -575,10 +543,6 @@ clients:
     hostname: flic-bedroom
     network: IoT
     mac: 76:ee:2a:9c:72:0e
-  172.16.1.70:
-    hostname: owlet
-    network: IoT
-    mac: d0:17:69:f5:27:a0
   172.16.1.71:
     hostname: hatch-sophie
     network: IoT
@@ -687,10 +651,6 @@ clients:
     hostname: gdo-highlander
     network: IoT
     mac: 08:3a:8d:f6:22:dc
-  172.16.1.133:
-    hostname: toniebox-alice
-    network: IoT
-    mac: 48:27:e2:f3:7f:40
   172.16.1.134:
     hostname: toniebox-sophie
     network: IoT
@@ -744,7 +704,7 @@ clients:
   192.168.1.10:
     hostname: lift
     network: Standard
-    mac: be:b4:ff:f8:a4:5c
+    mac: ba:5d:05:f5:cb:ea
   192.168.1.11:
     hostname: alice-ipad
     network: Standard
@@ -779,14 +739,6 @@ clients:
     hostname: hafte
     network: Standard
     mac: 06:4f:4c:bc:c5:30
-  192.168.1.18:
-    hostname: bean
-    network: Standard
-    mac: 78:4f:43:84:02:b9
-  192.168.1.19:
-    hostname: wrist
-    network: Standard
-    mac: b6:6f:c2:99:e9:bb
   192.168.1.21:
     hostname: switch
     network: Standard
