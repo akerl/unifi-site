@@ -15,7 +15,7 @@ jobs:
       with:
         submodules: recursive
     - name: Download Terraform
-      run: "./scripts/download_terraform.sh \"$(cat .terraform_version)\""
+      run: "./scripts/download_terraform.sh \"$(cat .versions/terraform)\""
     - name: Init workspace
       run: "~/tfbin/terraform init -upgrade -input=false"
     - name: Check format
