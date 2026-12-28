@@ -9,50 +9,8 @@ jobs:
     name: Update Terraform
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@v7
-    - name: Check for new Terraform version
-      id: version
-      run: |
-        set -euo pipefail
-        latest="$(curl -fsSL https://checkpoint-api.hashicorp.com/v1/check/terraform | jq -r .current_version)"
-        if ! [[ "$latest" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-          echo "Unexpected version string: $latest" >&2
-          exit 1
-        fi
-        current="$(grep -oP 'TERRAFORM_VERSION: \K\S+' .github/workflows/build.yml)"
-        echo "current=$current latest=$latest"
-        echo "current=$current" >> "$GITHUB_OUTPUT"
-        echo "latest=$latest" >> "$GITHUB_OUTPUT"
-    - name: Generate Github token
-      id: app-auth
-      uses: actions/create-github-app-token@v3
+    - name: Post to hook-exporter
+      uses: akerl/.github/actions/terraform-updater@main
       with:
         client-id: ${{ secrets.APP_CLIENT_ID }}
         private-key: ${{ secrets.APP_PRIVATE_KEY }}
-        permission-contents: write
-        permission-pull-requests: write
-    - name: Open PR
-      if: steps.version.outputs.current != steps.version.outputs.latest
-      env:
-        GH_TOKEN: ${{ steps.app-auth.outputs.token }}
-        CURRENT: ${{ steps.version.outputs.current }}
-        LATEST: ${{ steps.version.outputs.latest }}
-      run: |
-        set -euo pipefail
-        branch="update-terraform-${LATEST}"
-        if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
-          echo "Branch $branch already exists; skipping"
-          exit 0
-        fi
-        sed -i "s/TERRAFORM_VERSION: ${CURRENT}/TERRAFORM_VERSION: ${LATEST}/" .github/workflows/build.yml
-        git config user.name 'github-actions[bot]'
-        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-        git checkout -b "$branch"
-        git commit -am "update terraform to ${LATEST}"
-        git push origin "$branch"
-        gh pr create \
-          --base main \
-          --head "$branch" \
-          --title "Update Terraform to ${LATEST}" \
-          --body "Updates TERRAFORM_VERSION in build.yml from ${CURRENT} to ${LATEST}."
