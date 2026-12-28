@@ -9,7 +9,7 @@ jobs:
     name: Update Terraform
     runs-on: ubuntu-latest
     steps:
-    - name: Post to hook-exporter
+    - name: Check for update
       uses: akerl/.github/actions/terraform-updater@main
       with:
         client-id: ${{ secrets.APP_CLIENT_ID }}
