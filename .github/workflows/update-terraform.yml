@@ -2,7 +2,7 @@
 name: Update Terraform
 'on':
   schedule:
-  - cron: '0 12 * * 1'
+  - cron: '0 18 * * 1'
 jobs:
   update:
     name: Update Terraform
