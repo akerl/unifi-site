@@ -9,15 +9,13 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    env:
-      TERRAFORM_VERSION: 1.17.2
     steps:
     - name: Checkout
       uses: actions/checkout@v7
       with:
         submodules: recursive
     - name: Download Terraform
-      run: "./scripts/download_terraform.sh $TERRAFORM_VERSION"
+      run: "./scripts/download_terraform.sh \"$(cat .terraform_version)\""
     - name: Init workspace
       run: "~/tfbin/terraform init -upgrade -input=false"
     - name: Check format
