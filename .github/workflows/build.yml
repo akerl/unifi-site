@@ -10,16 +10,11 @@ jobs:
     name: Build
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@v7
+    - name: Terraform CI
+      uses: akerl/.github/actions/base-terraform@main
       with:
-        submodules: recursive
-    - name: Download Terraform
-      run: "./scripts/download_terraform.sh \"$(cat .versions/terraform)\""
-    - name: Init workspace
-      run: "~/tfbin/terraform init -upgrade -input=false"
-    - name: Check format
-      run: "~/tfbin/terraform fmt -write=false -diff=true -check"
+        tf_version_file: .versions/terraform
+        tf_is_workspace: true
     - name: Post to hook-exporter
       uses: akerl/.github/actions/hook-exporter@main
       with:
