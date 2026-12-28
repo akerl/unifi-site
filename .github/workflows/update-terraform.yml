@@ -3,6 +3,7 @@ name: Update Terraform
 'on':
   schedule:
   - cron: '0 18 * * 1'
+  workflow_dispatch:
 jobs:
   update:
     name: Update Terraform
