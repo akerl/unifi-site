@@ -14,7 +14,6 @@ jobs:
       uses: akerl/.github/actions/base-terraform@main
       with:
         tf_version_file: .versions/terraform
-        tf_is_workspace: true
     - name: Post to hook-exporter
       uses: akerl/.github/actions/hook-exporter@main
       with:
